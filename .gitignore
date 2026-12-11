@@ -1,0 +1,23 @@
+# binaries & build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+/go-checkride
+
+# go
+/vendor/
+go.work
+go.work.sum
+coverage.*
+
+# go-checkride artifacts
+/.go-checkride/
+report.json
+*.cassette.local.json
+
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
