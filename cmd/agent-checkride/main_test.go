@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Dur09/go-checkride/report"
+	"github.com/Dur09/agent-checkride/report"
 )
 
 func writeReport(t *testing.T, passed bool) string {
@@ -27,7 +27,7 @@ func writeReport(t *testing.T, passed bool) string {
 
 func TestCLI(t *testing.T) {
 	var out, errb bytes.Buffer
-	if code := run([]string{"version"}, &out, &errb); code != 0 || !strings.Contains(out.String(), "go-checkride") {
+	if code := run([]string{"version"}, &out, &errb); code != 0 || !strings.Contains(out.String(), "agent-checkride") {
 		t.Fatalf("version: code=%d out=%q", code, out.String())
 	}
 	if code := run(nil, &out, &errb); code != 2 {

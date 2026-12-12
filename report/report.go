@@ -1,5 +1,5 @@
 // Package report defines the versioned RunResult schema produced by every
-// go-checkride run, plus the Exporter interface used to ship it somewhere.
+// agent-checkride run, plus the Exporter interface used to ship it somewhere.
 //
 // RunResult is the stable contract between the open-source engine and any
 // downstream consumer (CI summaries, dashboards, a future commercial cloud).

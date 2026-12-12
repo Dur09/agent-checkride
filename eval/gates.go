@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Dur09/go-checkride/report"
+	"github.com/Dur09/agent-checkride/report"
 )
 
 // Gates are run-level quality bars. Zero values disable a gate.

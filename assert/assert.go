@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Dur09/go-checkride/eval"
+	"github.com/Dur09/agent-checkride/eval"
 )
 
 func det(name string, fn func(tc *eval.TestCase) eval.Score) eval.Metric {
@@ -55,7 +55,7 @@ type Match int
 const (
 	MatchExact    Match = iota // identical sequence
 	MatchInOrder               // expected tools appear in order, extras allowed
-	MatchAnyOrder              // every expected tool appears, order ignored
+	MatchAnyOrder              // every expected tool appears (with multiplicity), order ignored
 )
 
 func (m Match) String() string {
@@ -71,7 +71,7 @@ func (m Match) String() string {
 }
 
 // ExpectedTools checks the trajectory against Golden.ExpectedTools, which
-// makes it dataset-driven (ideal for `go-checkride run`). Goldens that declare no
+// makes it dataset-driven (ideal for `agent-checkride run`). Goldens that declare no
 // expected tools pass.
 func ExpectedTools(mode Match) eval.Metric {
 	return det("expected_tools("+mode.String()+")", func(tc *eval.TestCase) eval.Score {
@@ -86,10 +86,7 @@ func ExpectedTools(mode Match) eval.Metric {
 		case MatchInOrder:
 			ok = isSubsequence(want, got)
 		case MatchAnyOrder:
-			ok = true
-			for _, w := range want {
-				ok = ok && slices.Contains(got, w)
-			}
+			ok = containsAll(want, got)
 		}
 		if ok {
 			return eval.Pass("trajectory matches (%s)", mode)
@@ -158,6 +155,22 @@ func bounded(actual, limit float64, unit string) eval.Score {
 	}
 	s.Value, s.Threshold = actual, limit
 	return s
+}
+
+// containsAll reports whether got contains every element of want, respecting
+// multiplicity: want [a a] is not satisfied by got [a].
+func containsAll(want, got []string) bool {
+	counts := make(map[string]int, len(got))
+	for _, g := range got {
+		counts[g]++
+	}
+	for _, w := range want {
+		if counts[w] == 0 {
+			return false
+		}
+		counts[w]--
+	}
+	return true
 }
 
 // isSubsequence reports whether want appears in got in order (gaps allowed).

@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Dur09/go-checkride/internal/id"
+	"github.com/Dur09/agent-checkride/internal/id"
 )
 
 // Builder incrementally records a Trace. It is safe for concurrent use, so

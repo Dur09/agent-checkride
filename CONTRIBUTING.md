@@ -9,5 +9,5 @@
 ## Releasing
 1. Move `[Unreleased]` entries in `CHANGELOG.md` under the new version and date.
 2. `git tag -a v0.1.0 -m "v0.1.0" && git push origin v0.1.0`
-3. `go list -m github.com/Dur09/go-checkride@v0.1.0` (warms the Go proxy / pkg.go.dev).
+3. `go list -m github.com/Dur09/agent-checkride@v0.1.0` (warms the Go proxy / pkg.go.dev).
 Never move or delete a pushed tag; ship a new patch instead. From v2 on, the module path needs a `/v2` suffix.

@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Dur09/go-checkride/internal/id"
-	"github.com/Dur09/go-checkride/report"
-	"github.com/Dur09/go-checkride/trace"
+	"github.com/Dur09/agent-checkride/internal/id"
+	"github.com/Dur09/agent-checkride/report"
+	"github.com/Dur09/agent-checkride/trace"
 )
 
 const maxOutputChars = 4096

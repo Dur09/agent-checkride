@@ -3,7 +3,7 @@ package eval
 import (
 	"context"
 
-	"github.com/Dur09/go-checkride/trace"
+	"github.com/Dur09/agent-checkride/trace"
 )
 
 // Target runs the agent under test for one Golden and returns its Trace.

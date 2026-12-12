@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Dur09/go-checkride/assert"
-	"github.com/Dur09/go-checkride/eval"
-	"github.com/Dur09/go-checkride/trace"
+	"github.com/Dur09/agent-checkride/assert"
+	"github.com/Dur09/agent-checkride/eval"
+	"github.com/Dur09/agent-checkride/trace"
 )
 
 func mkTrace(output string, tools ...string) *trace.Trace {
@@ -44,6 +44,8 @@ func TestMetrics(t *testing.T) {
 		{"expected in-order", assert.ExpectedTools(assert.MatchInOrder), eval.Golden{ExpectedTools: []string{"a", "c"}}, true},
 		{"expected any-order", assert.ExpectedTools(assert.MatchAnyOrder), eval.Golden{ExpectedTools: []string{"c", "a"}}, true},
 		{"expected any-order missing", assert.ExpectedTools(assert.MatchAnyOrder), eval.Golden{ExpectedTools: []string{"c", "q"}}, false},
+		{"expected any-order duplicates missing", assert.ExpectedTools(assert.MatchAnyOrder), eval.Golden{ExpectedTools: []string{"a", "a"}}, false},
+		{"expected any-order duplicates present", assert.ExpectedTools(assert.MatchAnyOrder), eval.Golden{ExpectedTools: []string{"c", "a", "c"}}, false},
 		{"steps ok", assert.MaxSteps(4), eval.Golden{}, true},
 		{"steps over", assert.MaxSteps(3), eval.Golden{}, false},
 		{"tokens ok", assert.MaxTokens(120), eval.Golden{}, true},
@@ -75,5 +77,22 @@ func TestMetricNamesAreUniqueAndParamAware(t *testing.T) {
 func TestOutputMatchesBadPattern(t *testing.T) {
 	if _, err := assert.OutputMatches("("); err == nil {
 		t.Fatal("expected compile error")
+	}
+}
+
+func TestAnyOrderCountsDuplicates(t *testing.T) {
+	tr := mkTrace("", "a", "b", "a")
+	m := assert.ExpectedTools(assert.MatchAnyOrder)
+	for want, ok := range map[string]bool{"a,a": true, "a,a,a": false, "b,a,a": true} {
+		var tools []string
+		for _, x := range []byte(want) {
+			if x != ',' {
+				tools = append(tools, string(x))
+			}
+		}
+		s, _ := m.Measure(context.Background(), &eval.TestCase{Golden: eval.Golden{ExpectedTools: tools}, Trace: tr})
+		if s.Passed != ok {
+			t.Errorf("want %v: passed=%v, expected %v", tools, s.Passed, ok)
+		}
 	}
 }

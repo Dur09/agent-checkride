@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Dur09/go-checkride/trace"
+	"github.com/Dur09/agent-checkride/trace"
 )
 
 // mkTrace builds a deterministic trace: one LLM call (100 in / 20 out tokens)

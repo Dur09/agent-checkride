@@ -7,4 +7,4 @@ vet:
 test:
 	go test -race -count=1 ./...
 build:
-	go build -trimpath -ldflags="-s -w" -o bin/go-checkride ./cmd/go-checkride
+	go build -trimpath -ldflags="-s -w" -o bin/agent-checkride ./cmd/agent-checkride

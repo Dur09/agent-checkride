@@ -4,7 +4,7 @@
 *.exe
 *.test
 *.out
-/go-checkride
+/agent-checkride
 
 # go
 /vendor/
@@ -12,8 +12,8 @@ go.work
 go.work.sum
 coverage.*
 
-# go-checkride artifacts
-/.go-checkride/
+# agent-checkride artifacts
+/.agent-checkride/
 report.json
 *.cassette.local.json
 
@@ -21,3 +21,8 @@ report.json
 .idea/
 .vscode/
 .DS_Store
+
+# python (bench harness)
+__pycache__/
+.venv/
+.deepeval/

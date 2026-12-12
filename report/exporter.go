@@ -75,7 +75,7 @@ func (e ConsoleExporter) Export(_ context.Context, r *RunResult) error {
 		w = os.Stdout
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "go-checkride run %s", r.RunID)
+	fmt.Fprintf(&b, "agent-checkride run %s", r.RunID)
 	if r.Git.SHA != "" {
 		fmt.Fprintf(&b, " @ %s", shortSHA(r.Git.SHA))
 		if r.Git.Dirty {
@@ -127,7 +127,7 @@ func (e GitHubSummaryExporter) Export(_ context.Context, r *RunResult) error {
 	if !r.Passed {
 		icon = "❌"
 	}
-	fmt.Fprintf(&b, "### %s go-checkride — %s\n\n", icon, status(r.Passed))
+	fmt.Fprintf(&b, "### %s agent-checkride — %s\n\n", icon, status(r.Passed))
 	b.WriteString("| Case | Result | Trials | p95 (ms) |\n|---|---|---|---|\n")
 	for _, c := range r.Cases {
 		fmt.Fprintf(&b, "| %s | %s | %d/%d (need %d) | %.0f |\n",

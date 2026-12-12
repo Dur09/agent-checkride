@@ -1,5 +1,5 @@
 // Package trace defines the unified, framework-agnostic execution trace model
-// that every go-checkride capture mechanism (Go SDK, black-box HTTP adapter,
+// that every agent-checkride capture mechanism (Go SDK, black-box HTTP adapter,
 // transparent proxy, OTLP receiver) converts into.
 //
 // A Trace is a flat list of Spans. Parent/child relationships are expressed

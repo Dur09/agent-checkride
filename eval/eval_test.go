@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Dur09/go-checkride/assert"
-	"github.com/Dur09/go-checkride/eval"
-	"github.com/Dur09/go-checkride/report"
-	"github.com/Dur09/go-checkride/trace"
+	"github.com/Dur09/agent-checkride/assert"
+	"github.com/Dur09/agent-checkride/eval"
+	"github.com/Dur09/agent-checkride/report"
+	"github.com/Dur09/agent-checkride/trace"
 )
 
 var gitStub = eval.WithGit(report.GitInfo{SHA: "deadbeef", Branch: "main"})

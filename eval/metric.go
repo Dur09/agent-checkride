@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Dur09/go-checkride/trace"
+	"github.com/Dur09/agent-checkride/trace"
 )
 
 // Tier orders metrics by cost. Tier 1 runs first and, by default,

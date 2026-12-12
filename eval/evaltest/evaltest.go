@@ -1,4 +1,4 @@
-// Package evaltest bridges go-checkride into `go test`.
+// Package evaltest bridges agent-checkride into `go test`.
 package evaltest
 
 import (
@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Dur09/go-checkride/eval"
-	"github.com/Dur09/go-checkride/report"
+	"github.com/Dur09/agent-checkride/eval"
+	"github.com/Dur09/agent-checkride/report"
 )
 
 // Run executes the goldens through r and reports one subtest per case, so
@@ -24,7 +24,7 @@ func Run(t *testing.T, r *eval.Runner, goldens []eval.Golden) *report.RunResult 
 	}
 	res, err := r.Run(ctx, goldens)
 	if err != nil {
-		t.Fatalf("go-checkride: run failed: %v", err)
+		t.Fatalf("agent-checkride: run failed: %v", err)
 	}
 	for _, c := range res.Cases {
 		t.Run(c.Name, func(t *testing.T) {
