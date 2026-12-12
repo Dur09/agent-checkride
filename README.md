@@ -4,7 +4,7 @@
 
 Status: pre-release (v0.x, API may change). Apache-2.0.
 
-> Not a port of, and not affiliated with, PreethamNoelP/checkride (a Python security scanner for MCP servers). This project evaluates AI agents; the name is only a shared aviation metaphor.
+> This project evaluates AI agents; the name is only a shared aviation metaphor.
 
 ```
 go get github.com/Dur09/agent-checkride@latest
